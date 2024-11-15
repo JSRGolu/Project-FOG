@@ -5,13 +5,14 @@ public class Card : MonoBehaviour
     public string suit;
     public int rank;
     public int value;
-    public Sprite image;
 
-    public void SetCard(string suit, int rank, int value, Sprite image)
+    public void SetCard(string suit, int rank, int value, bool faceUp, Sprite frontImage, Sprite backImage, Vector3 position)
     {
         this.suit = suit;
         this.rank = rank;
         this.value = value;
-        GetComponent<SpriteRenderer>().sprite = image;
+        if(faceUp) GetComponent<SpriteRenderer>().sprite = frontImage;
+        else GetComponent<SpriteRenderer>().sprite = backImage;
+        transform.position = position;
     }
 }

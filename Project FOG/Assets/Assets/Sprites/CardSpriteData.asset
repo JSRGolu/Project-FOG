@@ -68,3 +68,5 @@ MonoBehaviour:
   - {fileID: 528760117, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
   - {fileID: -1198412788, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
   - {fileID: -1109128097, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  backSprite:
+  - {fileID: 4254748, guid: 8097f582848e1dd4289fe05a2c171aa0, type: 3}

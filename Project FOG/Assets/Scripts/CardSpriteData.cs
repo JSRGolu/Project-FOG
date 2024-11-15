@@ -8,6 +8,7 @@ public class CardSpriteData : ScriptableObject
     public List<Sprite> clubSprites;
     public List<Sprite> heartSprites;
     public List<Sprite> daimondSprites;
+    public List<Sprite> backSprite;
 
     public Dictionary<string, List<Sprite>> GetCardSprites()
     {
@@ -16,7 +17,8 @@ public class CardSpriteData : ScriptableObject
             {"Spade", spadeSprites },
             {"Club", clubSprites },
             {"Heart", heartSprites },
-            {"Daimond", daimondSprites }
+            {"Daimond", daimondSprites },
+            {"Back", backSprite }
         };
     }
 }
