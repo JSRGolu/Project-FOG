@@ -103,4 +103,4 @@ MonoBehaviour:
   suit: 
   rank: 0
   value: 0
-  image: {fileID: 0}
+  cardSpriteData: {fileID: 11400000, guid: 1ec7e56d0b0f4884faeae1db89af3c0b, type: 2}

@@ -30,7 +30,8 @@ public class GameManager : MonoBehaviour
             for (int rank = 2; rank <= 14; rank++)
             {
                 Card newCard = Instantiate(cardPrefab).GetComponent<Card>();
-                newCard.SetCard(suit, rank, value, false, cardSprites[suit][rank-2], cardSprites["Back"][0], position);
+                newCard.SetCard(suit, rank, value, position);
+                newCard.SetRenderer(false, suit, rank);
                 deck.Add(newCard);
                 position.y += 0.01f;
             }
