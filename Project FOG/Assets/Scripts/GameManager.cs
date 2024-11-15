@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void ShuffleDeck()
+    public void ShuffleDeck()
     {
         for(int i = 0; i < deck.Count; i++)
         {
@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void DealDeck()
+    public void DealDeck()
     {
         for (int i = 0; i < deck.Count; i++)
         {
