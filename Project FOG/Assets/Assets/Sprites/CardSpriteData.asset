@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f94e796b1eb4cf54ea3bab13ddebcdb9, type: 3}
+  m_Name: CardSpriteData
+  m_EditorClassIdentifier: 
+  spadeSprites:
+  - {fileID: 1161986080, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 1441303318, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 1600893977, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 1325448750, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: -60298303, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: -1158670155, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 508925357, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 948231928, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: -1822448231, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 727889162, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 595238935, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 1089663066, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  - {fileID: 58002400, guid: 31fdc289a33f0064d8e9705283797fbc, type: 3}
+  clubSprites:
+  - {fileID: -1821916207, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -1478672103, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: 1739876101, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -966355083, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -2051018521, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: 728138780, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -1106627425, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: 1986492137, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: 1362889457, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -540601221, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -1513566260, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -1204114346, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  - {fileID: -545117795, guid: 8b5aadff1c07e2945b7ed2c2d0a55dcc, type: 3}
+  heartSprites:
+  - {fileID: -957632877, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: -833212747, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: 1856565709, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: -1774164071, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: -1047502241, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: 1906933126, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: 257680005, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: -1361538300, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: 2028787384, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: -489930126, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: -187617190, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: 1091917464, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  - {fileID: 1767930012, guid: 1b788c96f688e6842b78080101ae10ca, type: 3}
+  daimondSprites:
+  - {fileID: -258107116, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: -1633033685, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: 1419069267, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: -31257684, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: 1262588195, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: -324610473, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: -2023894719, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: 2076496880, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: -968552891, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: 514677387, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: 528760117, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: -1198412788, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
+  - {fileID: -1109128097, guid: 7a9118663687c9d49a29efdeddb73084, type: 3}
