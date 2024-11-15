@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Daimond7
   m_EditorClassIdentifier: 
   suit: Daimond
-  rank: 2
-  value: 0
+  rank: 7
+  value: 1
   image: {fileID: 0}

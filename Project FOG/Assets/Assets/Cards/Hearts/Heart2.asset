@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   suit: Heart
   rank: 2
-  value: 0
+  value: 2
   image: {fileID: 0}

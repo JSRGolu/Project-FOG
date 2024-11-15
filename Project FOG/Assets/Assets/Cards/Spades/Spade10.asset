@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   suit: Spade
   rank: 10
-  value: 0
+  value: 4
   image: {fileID: 0}

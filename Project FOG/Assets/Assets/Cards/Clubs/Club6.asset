@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Club6
   m_EditorClassIdentifier: 
   suit: Club
-  rank: 2
-  value: 0
+  rank: 6
+  value: 3
   image: {fileID: 0}
