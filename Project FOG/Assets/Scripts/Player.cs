@@ -7,22 +7,20 @@ public class Player : MonoBehaviour
 
     public List<Card> hand = new List<Card>();
 
-    public CardSpriteData cardSpriteData;
-    private Dictionary<string, List<Sprite>> cardSprites;
+    private Vector3 shiftValue = new Vector3(0.01f, 0.01f, -0.01f);
 
     public void AddCardToHand(Card card)
     {
         hand.Add(card);
         card.transform.SetParent(this.transform);
-        card.transform.position = transform.position;
-        Vector3 playerRotation = new Vector3(90, transform.rotation.eulerAngles.y, 0);
+        card.transform.position = transform.position + (shiftValue * (hand.Count-1));
+        Vector3 playerRotation = new Vector3(0, transform.rotation.eulerAngles.y, 0);
         Quaternion playerYRotation = Quaternion.Euler(playerRotation);
         card.transform.rotation = playerYRotation;
     }
     
     public void ShowCards()
     {
-        cardSprites = cardSpriteData.GetCardSprites();
         Vector3 startingPosition = new Vector3(3, 0, 0);
         for(int i = 0; i < hand.Count; i++)
         {
@@ -31,7 +29,7 @@ public class Player : MonoBehaviour
             hand[i].SetRenderer(true, suit, rank);
             hand[i].transform.position = transform.position - startingPosition;
             startingPosition.x -= 0.5f;
-            startingPosition.y -= 0.01f;
+            startingPosition.z += 0.01f;
         }
     }
 }

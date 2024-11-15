@@ -8,11 +8,8 @@ public class GameManager : MonoBehaviour
 
     public Transform deckPosition;
 
-    public CardSpriteData cardSpriteData;
     public GameObject cardPrefab;
-
-    private Dictionary<string, List<Sprite>> cardSprites;
-    
+  
     private void Start()
     {
         InitializeCards();
@@ -21,7 +18,6 @@ public class GameManager : MonoBehaviour
 
     private void InitializeCards()
     {
-        cardSprites = cardSpriteData.GetCardSprites();
         string[] suits = { "Spade", "Club", "Heart", "Daimond" };
         int value = 1;
         Vector3 position = deckPosition.position;
@@ -33,6 +29,8 @@ public class GameManager : MonoBehaviour
                 newCard.SetCard(suit, rank, value, position);
                 newCard.SetRenderer(false, suit, rank);
                 deck.Add(newCard);
+                position.z -= 0.01f;
+                position.x += 0.01f;
                 position.y += 0.01f;
             }
             value++;

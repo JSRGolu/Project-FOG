@@ -3,24 +3,24 @@
   "WorkspaceRootPath": "D:\\Project-FOG\\Project FOG\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|D:\\Project-FOG\\Project FOG\\assets\\scripts\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|d:\\project-fog\\project fog\\assets\\scripts\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|D:\\Project-FOG\\Project FOG\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|D:\\Project-FOG\\Project FOG\\assets\\scripts\\cardspritedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cardspritedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|D:\\Project-FOG\\Project FOG\\assets\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|solutionrelative:assets\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|d:\\project-fog\\project fog\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|D:\\Project-FOG\\Project FOG\\assets\\scripts\\card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|D:\\Project-FOG\\Project FOG\\assets\\scripts\\cardspritedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{80F63C04-20DC-D02C-9406-97D2B4BA9074}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cardspritedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,20 +34,20 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Card.cs",
               "DocumentMoniker": "D:\\Project-FOG\\Project FOG\\Assets\\Scripts\\Card.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Card.cs",
               "ToolTip": "D:\\Project-FOG\\Project FOG\\Assets\\Scripts\\Card.cs",
               "RelativeToolTip": "Assets\\Scripts\\Card.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABQAAAAUAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAABMAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-15T15:14:13.227Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "MainMenu.cs",
               "DocumentMoniker": "D:\\Project-FOG\\Project FOG\\Assets\\MainMenu.cs",
               "RelativeDocumentMoniker": "Assets\\MainMenu.cs",
@@ -66,14 +66,14 @@
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player.cs",
               "ToolTip": "D:\\Project-FOG\\Project FOG\\Assets\\Scripts\\Player.cs",
               "RelativeToolTip": "Assets\\Scripts\\Player.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABkAAAAvAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB8AAAAoAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-15T18:32:20.135Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "CardSpriteData.cs",
               "DocumentMoniker": "D:\\Project-FOG\\Project FOG\\Assets\\Scripts\\CardSpriteData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\CardSpriteData.cs",
@@ -86,13 +86,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "GameManager.cs",
               "DocumentMoniker": "D:\\Project-FOG\\Project FOG\\Assets\\Scripts\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GameManager.cs",
               "ToolTip": "D:\\Project-FOG\\Project FOG\\Assets\\Scripts\\GameManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\GameManager.cs",
-              "ViewState": "AQIAAAMAAAAAAAAAAAAAACMAAAAkAAAA",
+              "ViewState": "AQIAAA0AAAAAAAAAAAAAAAoAAAAhAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-15T16:03:46.16Z",
               "EditorCaption": ""
