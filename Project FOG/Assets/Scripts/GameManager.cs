@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,9 +9,12 @@ public class GameManager : MonoBehaviour
     public List<Player> players;
 
     public Transform deckPosition;
-
     public GameObject cardPrefab;
-  
+
+    public int currentPlayerIndex;
+    public TMP_InputField trickNumber;
+    public TextMeshProUGUI bidAmount;
+
     private void Start()
     {
         InitializeCards();
@@ -53,6 +58,22 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < deck.Count; i++)
         {
             players[i%players.Count].AddCardToHand(deck[i]);
+        }
+    }
+
+    public void OnSubmit()
+    {
+        int value;
+        for( int i = 0; i < players.Count; i++)
+        {
+            if (players[i].isHuman)
+            {
+                if(int.TryParse(trickNumber.text, out value)) players[i].trickNumber = value;
+                players[i].bidAmount = int.Parse(bidAmount.text);
+                players[i].amountLeft -= players[i].bidAmount;
+                players[i].coinsCount.text = players[i].amountLeft.ToString();
+                return;
+            }
         }
     }
 }

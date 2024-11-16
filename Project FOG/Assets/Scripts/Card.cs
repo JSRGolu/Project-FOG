@@ -1,5 +1,6 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.EventSystems;
 
 public class Card : MonoBehaviour
 {
@@ -23,5 +24,10 @@ public class Card : MonoBehaviour
         cardSprites = cardSpriteData.GetCardSprites();
         if (faceUp) GetComponent<SpriteRenderer>().sprite = cardSprites[suit][rank - 2];
         else GetComponent<SpriteRenderer>().sprite = cardSprites["Back"][0];
+    }
+
+    public void OnMouseDown()
+    {
+        Debug.Log("This card is selected " + suit + " of " + rank);
     }
 }

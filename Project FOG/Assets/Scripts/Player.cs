@@ -1,8 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
+    public int trickNumber;
+    public int bidAmount;
+    public int amountLeft = 1800;
+    public TextMeshProUGUI coinsCount;
+
     public bool isHuman;
 
     public List<Card> hand = new List<Card>();
