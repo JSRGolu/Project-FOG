@@ -25,9 +25,4 @@ public class Card : MonoBehaviour
         if (faceUp) GetComponent<SpriteRenderer>().sprite = cardSprites[suit][rank - 2];
         else GetComponent<SpriteRenderer>().sprite = cardSprites["Back"][0];
     }
-
-    public void OnMouseDown()
-    {
-        Debug.Log("This card is selected " + suit + " of " + rank);
-    }
 }

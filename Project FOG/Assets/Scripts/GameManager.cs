@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine.XR;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public GameObject cardPrefab;
 
     public int currentPlayerIndex;
+
     public TMP_InputField trickNumber;
     public TextMeshProUGUI bidAmount;
 
@@ -72,8 +73,33 @@ public class GameManager : MonoBehaviour
                 players[i].bidAmount = int.Parse(bidAmount.text);
                 players[i].amountLeft -= players[i].bidAmount;
                 players[i].coinsCount.text = players[i].amountLeft.ToString();
-                return;
+            }
+            else
+            {
+                AiController(players[i]);
             }
         }
+    }
+
+    public void UpdatePlayerBidding()
+    {
+        for (int i = 0; i < players.Count; i++)
+        {
+            players[i].playerBidAmount.text = "Bid Amount: " + players[i].bidAmount.ToString();
+            players[i].playerTrickNumber.text = "Trick Number: " + players[i].trickNumber.ToString();
+        }
+    }
+
+    public void AiController(Player player)
+    {
+        int valueFaceCard = 0;
+        for (int i = 0; i < player.hand.Count; i++)
+        {
+            if (player.hand[i].rank > 10) valueFaceCard++;
+        }
+        player.trickNumber = Random.Range(1, valueFaceCard);
+        player.bidAmount = Random.Range(0, player.amountLeft);
+        player.amountLeft -= player.bidAmount;
+        player.coinsCount.text = player.amountLeft.ToString();
     }
 }

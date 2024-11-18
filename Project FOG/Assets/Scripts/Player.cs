@@ -8,6 +8,8 @@ public class Player : MonoBehaviour
     public int bidAmount;
     public int amountLeft = 1800;
     public TextMeshProUGUI coinsCount;
+    public TextMeshProUGUI playerBidAmount;
+    public TextMeshProUGUI playerTrickNumber;
 
     public bool isHuman;
 
