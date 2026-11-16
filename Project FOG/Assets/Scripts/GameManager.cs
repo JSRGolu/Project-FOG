@@ -1,105 +1,117 @@
+using System.Collections;
+using Fog;
 using UnityEngine;
-using System.Collections.Generic;
-using TMPro;
-using UnityEngine.XR;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public List<Card> deck;
-    public List<Player> players;
-
-    public Transform deckPosition;
     public GameObject cardPrefab;
+    [Header("Casino presentation")]
+    public Sprite tableBackground;
+    public Sprite menuButtonSprite;
 
-    public int currentPlayerIndex;
-
-    public TMP_InputField trickNumber;
-    public TextMeshProUGUI bidAmount;
+    public FogMatch Match { get; private set; }
+    public PlayingCard? Selected { get; private set; }
+    public bool Revealing { get; private set; }
+    public string Notice { get; private set; } = "";
+    public FogTableView Table { get; private set; }
+    private int playerCount = 4;
 
     private void Start()
     {
-        InitializeCards();
-        ShuffleDeck();
+        Card source = cardPrefab != null ? cardPrefab.GetComponent<Card>() : null;
+        if (source == null || source.cardSpriteData == null)
+        {
+            Debug.LogError("FOG: Assign the Card prefab and its CardSpriteData to GameManager.");
+            enabled = false;
+            return;
+        }
+        Table = gameObject.AddComponent<FogTableView>();
+        Table.Initialize(this, source.cardSpriteData);
+        Table.ShowSetup();
     }
 
-    private void InitializeCards()
+    public void StartMatch(int count)
     {
-        string[] suits = { "Spade", "Club", "Heart", "Daimond" };
-        int value = 1;
-        Vector3 position = deckPosition.position;
-        foreach (string suit in suits)
+        StopAllCoroutines();
+        playerCount = count; Revealing = false; Selected = null; Notice = "";
+        Match = new FogMatch(count);
+        ProcessAIRedeals();
+        Table.ResetBid();
+        Table.Refresh();
+    }
+
+    private void ProcessAIRedeals()
+    {
+        for (int i = 1; i < Match.Seats.Count && Match.Redeals < FogMatch.RedealLimit; i++)
         {
-            for (int rank = 2; rank <= 14; rank++)
-            {
-                Card newCard = Instantiate(cardPrefab).GetComponent<Card>();
-                newCard.SetCard(suit, rank, value, position);
-                newCard.SetRenderer(false, suit, rank);
-                deck.Add(newCard);
-                position.z -= 0.01f;
-                position.x += 0.01f;
-                position.y += 0.01f;
-            }
-            value++;
+            if (Match.Seats[i].CanRedeal && Match.RequestRedeal(i))
+            { Notice = "An opponent requested a no-face-card redeal."; i = 0; }
         }
     }
 
-    public void ShuffleDeck()
+    public void Redeal()
     {
-        for(int i = 0; i < deck.Count; i++)
+        if (Match != null && Match.RequestRedeal(0))
         {
-            Card temp = deck[i];
-            int randomIndex = Random.Range(i, deck.Count);
-            deck[i] = deck[randomIndex];
-            deck[randomIndex] = temp;
+            Selected = null; Notice = "All hands redealt and trump rerolled.";
+            ProcessAIRedeals(); Table.ResetBid(); Table.Refresh();
         }
     }
 
-    public void DealDeck()
+    public void SubmitBid(int prediction, string amount)
     {
-        for (int i = 0; i < deck.Count; i++)
-        {
-            players[i%players.Count].AddCardToHand(deck[i]);
-        }
+        if (Match == null || Revealing) return;
+        if (!decimal.TryParse(amount, System.Globalization.NumberStyles.Number,
+            System.Globalization.CultureInfo.InvariantCulture, out decimal bid))
+        { Notice = "Enter a whole-rupee bid."; Table.SetNotice(Notice); return; }
+        if (!Match.TryBid(0, prediction, bid, out string error))
+        { Notice = error; Table.SetNotice(Notice); return; }
+        for (int i = 1; i < Match.Seats.Count; i++) Match.BidForAI(i);
+        Notice = ""; Table.Refresh();
     }
 
-    public void OnSubmit()
+    public void SelectCard(PlayingCard card)
     {
-        int value;
-        for( int i = 0; i < players.Count; i++)
-        {
-            if (players[i].isHuman)
-            {
-                if(int.TryParse(trickNumber.text, out value)) players[i].trickNumber = value;
-                players[i].bidAmount = int.Parse(bidAmount.text);
-                players[i].amountLeft -= players[i].bidAmount;
-                players[i].coinsCount.text = players[i].amountLeft.ToString();
-            }
-            else
-            {
-                AiController(players[i]);
-            }
-        }
+        if (Match == null || Match.Phase != MatchPhase.Choosing || Revealing || !ContainsHumanCard(card)) return;
+        Selected = card; Table.Refresh();
     }
 
-    public void UpdatePlayerBidding()
+    private bool ContainsHumanCard(PlayingCard card)
     {
-        for (int i = 0; i < players.Count; i++)
-        {
-            players[i].playerBidAmount.text = "Bid Amount: " + players[i].bidAmount.ToString();
-            players[i].playerTrickNumber.text = "Trick Number: " + players[i].trickNumber.ToString();
-        }
+        foreach (PlayingCard candidate in Match.Seats[0].Hand) if (candidate.Equals(card)) return true;
+        return false;
     }
 
-    public void AiController(Player player)
+    public void PlaySelected()
     {
-        int valueFaceCard = 0;
-        for (int i = 0; i < player.hand.Count; i++)
-        {
-            if (player.hand[i].rank > 10) valueFaceCard++;
-        }
-        player.trickNumber = Random.Range(1, valueFaceCard);
-        player.bidAmount = Random.Range(0, player.amountLeft);
-        player.amountLeft -= player.bidAmount;
-        player.coinsCount.text = player.amountLeft.ToString();
+        if (Match == null || Match.Phase != MatchPhase.Choosing || Revealing || !Selected.HasValue) return;
+        StartCoroutine(RevealTrick());
     }
+
+    private IEnumerator RevealTrick()
+    {
+        var choices = new PlayingCard[Match.Seats.Count];
+        // Opponents decide before the human commitment becomes visible.
+        for (int i = 1; i < choices.Length; i++) choices[i] = Match.ChooseForAI(i);
+        choices[0] = Selected.Value;
+        Revealing = true; Notice = "Cards locked. Revealing together..."; Table.Refresh();
+        yield return new WaitForSecondsRealtime(0.8f);
+        for (int i = 0; i < choices.Length; i++) Match.Commit(i, choices[i]);
+        Selected = null; Revealing = false; Notice = ""; Table.Refresh();
+    }
+
+    public void ContinueMatch()
+    {
+        if (Match == null || Revealing) return;
+        int previousRound = Match.Round;
+        Match.Continue(); Selected = null; Notice = "";
+        if (Match.Round != previousRound) { ProcessAIRedeals(); Table.ResetBid(); }
+        Table.Refresh();
+    }
+
+    public void Restart() => StartMatch(playerCount);
+    public void ChangeTable() { StopAllCoroutines(); Match = null; Selected = null; Revealing = false; Table.ShowSetup(); }
+    public void MainMenu() { StopAllCoroutines(); SceneManager.LoadScene("MainMenu"); }
+
 }

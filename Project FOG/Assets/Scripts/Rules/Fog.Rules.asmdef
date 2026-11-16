@@ -1,0 +1,5 @@
+{
+  "name": "Fog.Rules",
+  "rootNamespace": "Fog",
+  "noEngineReferences": true
+}
