@@ -18,6 +18,33 @@ Initialising UDS system complete:
   - Command buffer size: 8192
   - Hashmap size: 4194304
 Starting Unity Data Store Application
+[Error] Failed to remove data for hash 852dc376996d3d1a883bc7d1b0441132. Failure received from service
+ #2 process_remove_multiple_command(uds_system_t*, uds_command_t*)
+ #3 uds_process_command(uds_system_t*, uds_command_t*)
+ #4 uds::ServiceCommandListener::ProcessNextCommand()
+ #5 uds::ServiceCommandListener::ExecuteCommandListenerLoop()
+ #6 uds::Service::ExecuteServiceLoop()
+ #7 main
+ #8 start
+
+[Error] Failed to remove data for hash 24f2ce07941341776734006c70ec4a28. Failure received from service
+ #2 process_remove_multiple_command(uds_system_t*, uds_command_t*)
+ #3 uds_process_command(uds_system_t*, uds_command_t*)
+ #4 uds::ServiceCommandListener::ProcessNextCommand()
+ #5 uds::ServiceCommandListener::ExecuteCommandListenerLoop()
+ #6 uds::Service::ExecuteServiceLoop()
+ #7 main
+ #8 start
+
+[Error] Failed to remove data for hash 52f7a0ae46e8801289f9e444a83ec125. Failure received from service
+ #2 process_remove_multiple_command(uds_system_t*, uds_command_t*)
+ #3 uds_process_command(uds_system_t*, uds_command_t*)
+ #4 uds::ServiceCommandListener::ProcessNextCommand()
+ #5 uds::ServiceCommandListener::ExecuteCommandListenerLoop()
+ #6 uds::Service::ExecuteServiceLoop()
+ #7 main
+ #8 start
+
 Unity Data Store Application Complete
 [Warning] Shutting down service while there are still connected clients, client count = 3
 Shut down UDS service system complete

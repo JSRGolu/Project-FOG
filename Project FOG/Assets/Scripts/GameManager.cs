@@ -38,7 +38,14 @@ public class GameManager : MonoBehaviour
         Match = new FogMatch(count);
         ProcessAIRedeals();
         Table.ResetBid();
-        Table.Refresh();
+        StartCoroutine(Deal());
+    }
+
+    private IEnumerator Deal()
+    {
+        Revealing = true;
+        yield return Table.Deal();
+        Revealing = false;
     }
 
     private void ProcessAIRedeals()
@@ -52,10 +59,10 @@ public class GameManager : MonoBehaviour
 
     public void Redeal()
     {
-        if (Match != null && Match.RequestRedeal(0))
+        if (!Revealing && Match != null && Match.RequestRedeal(0))
         {
             Selected = null; Notice = "All hands redealt and trump rerolled.";
-            ProcessAIRedeals(); Table.ResetBid(); Table.Refresh();
+            ProcessAIRedeals(); Table.ResetBid(); StartCoroutine(Deal());
         }
     }
 
@@ -64,17 +71,24 @@ public class GameManager : MonoBehaviour
         if (Match == null || Revealing) return;
         if (!decimal.TryParse(amount, System.Globalization.NumberStyles.Number,
             System.Globalization.CultureInfo.InvariantCulture, out decimal bid))
-        { Notice = "Enter a whole-rupee bid."; Table.SetNotice(Notice); return; }
+        { Notice = "Enter a whole-rupee bid."; Table.SetNotice(Notice); Table.InvalidBid(); return; }
         if (!Match.TryBid(0, prediction, bid, out string error))
-        { Notice = error; Table.SetNotice(Notice); return; }
+        { Notice = error; Table.SetNotice(Notice); Table.InvalidBid(); return; }
         for (int i = 1; i < Match.Seats.Count; i++) Match.BidForAI(i);
-        Notice = ""; Table.Refresh();
+        Notice = ""; StartCoroutine(CloseBidding());
+    }
+
+    private IEnumerator CloseBidding()
+    {
+        Revealing = true;
+        yield return Table.Dismiss();
+        Revealing = false; Table.Refresh();
     }
 
     public void SelectCard(PlayingCard card)
     {
         if (Match == null || Match.Phase != MatchPhase.Choosing || Revealing || !ContainsHumanCard(card)) return;
-        Selected = card; Table.Refresh();
+        Selected = card; Table.UpdateSelection();
     }
 
     private bool ContainsHumanCard(PlayingCard card)
@@ -95,20 +109,43 @@ public class GameManager : MonoBehaviour
         // Opponents decide before the human commitment becomes visible.
         for (int i = 1; i < choices.Length; i++) choices[i] = Match.ChooseForAI(i);
         choices[0] = Selected.Value;
-        Revealing = true; Notice = "Cards locked. Revealing together..."; Table.Refresh();
-        yield return new WaitForSecondsRealtime(0.8f);
+        Revealing = true; Notice = "Cards locked. Revealing together...";
+        yield return Table.PlaceCards(choices);
         for (int i = 0; i < choices.Length; i++) Match.Commit(i, choices[i]);
+        yield return Table.RevealCards(choices);
         Selected = null; Revealing = false; Notice = ""; Table.Refresh();
     }
 
     public void ContinueMatch()
     {
         if (Match == null || Revealing) return;
-        int previousRound = Match.Round;
-        Match.Continue(); Selected = null; Notice = "";
-        if (Match.Round != previousRound) { ProcessAIRedeals(); Table.ResetBid(); }
-        Table.Refresh();
+        StartCoroutine(Advance());
     }
+    private IEnumerator Advance()
+    {
+        Revealing = true;
+        int previousRound = Match.Round;
+        var before = new decimal[Match.Seats.Count];
+        for (int i = 0; i < before.Length; i++) before[i] = Match.Seats[i].Money;
+        if (Match.Phase == MatchPhase.Revealed) yield return Table.CollectCards();
+        else yield return Table.Dismiss();
+        Match.Continue(); Selected = null; Notice = "";
+        if (Match.Round != previousRound)
+        {
+            ProcessAIRedeals(); Table.ResetBid(); yield return Table.Deal();
+        }
+        else
+        {
+            Table.Refresh();
+            if (Match.Phase == MatchPhase.RoundResult) yield return Table.Payouts(before);
+            else if (Match.Phase == MatchPhase.Finished) yield return Table.Celebrate();
+        }
+        Revealing = false;
+        // Choosing controls are created while the sequence is locked; unlock only at its end.
+        if (Match.Phase == MatchPhase.Choosing) Table.Refresh();
+    }
+
+    private void OnDisable() { StopAllCoroutines(); Revealing = false; }
 
     public void Restart() => StartMatch(playerCount);
     public void ChangeTable() { StopAllCoroutines(); Match = null; Selected = null; Revealing = false; Table.ShowSetup(); }

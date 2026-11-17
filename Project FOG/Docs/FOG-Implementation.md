@@ -49,3 +49,18 @@ AI evaluates only its own hand, public trump and its own prediction/trick count.
 - Validation results are written to the OS temporary directory as `fog-validation.txt` and to the Unity Console.
 
 No packages were added and no gameplay-specific project settings were changed. The Web build uses the already-installed WebGL target. Unity saved the previously dirty MainGame scene for the build, preserving its existing table, lighting and camera edits. Unity 6.6 also migrated serialized PlayerSettings and refreshed local Editor layouts during validation; these are Editor-generated changes, not gameplay configuration edits.
+
+## Table animation pass
+`FogUIAnimator` supplies unscaled movement, flips, fades, pulses and button press feedback without a tween package. `FogTableView` retains card references for selection and action playback; it rebuilds at phase boundaries. `GameManager.Revealing` locks gameplay actions for the complete deal, commit/reveal, collection, payout and final-celebration sequences. Rules and payout arithmetic remain in the unchanged rules assembly.
+
+- Deals stagger card backs from a central deck to every seat and flip the human hand face up. Supports both one-row and two-row hands.
+- Selecting a card lifts it smoothly. Committing flips it face down, slides all commitments to the table, and flips them together before highlighting the winner.
+- Continuing collects cards to the winning seat, or the cashier for a draw.
+- Settlement flies decorative chips to successful seats, floats the return amount and counts balances up. Display animation never changes authoritative money.
+- Setup, bidding, rules, settlement and final standings animate into view; rules and phase transitions fade out. Final winners receive a short gold celebration.
+- Existing button colors and 0.5-second color fades are preserved. Buttons gain press feedback; invalid bids shake the input.
+- Restart/change-table cancel controller coroutines and replace the runtime content, removing transient cards/chips. Nothing is added to the saved scene hierarchy; no Inspector wiring is needed.
+
+No player build is produced for this animation pass.
+
+Animation validation: the full 3-round/39-trick Play Mode smoke test passed, including a positive payout. `FOG > Validate Animation Cancellation (Play Mode)` also passed interrupted deals/restart, 2/3-player hand layouts, invalid bids, Rules open/close, an interrupted flip, duplicate commit/continue calls and runtime-object cleanup. This command replaces the current test match and returns to table setup. Compiler verification reported no C# errors.
